@@ -1,0 +1,193 @@
+/* The small projection booth */
+#projector{width:min(90vw,161vh,1880px);max-width:94vw;font-size:clamp(14px,min(1.266vw,2.222vh),27px);padding:clamp(30px,4.166vw,96px);max-height:93vh;overflow:auto;background:radial-gradient(ellipse at 16% 44%,#28434a 0%,#102a36 39%,#0a202c 69%,#081b26)}
+#projector::backdrop{background:#020b15b3;backdrop-filter:blur(17px)}
+.cinemahall{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"proj header" "proj type";column-gap:clamp(26px,4.343vw,105px);align-items:center}
+#screen-head{grid-area:header;align-self:end;line-height:1.37}
+#screen-head .microline{font-size:.834em;gap:.871em;letter-spacing:.192em;white-space:nowrap}
+#screen-title{font-size:2.112em;font-weight:600;letter-spacing:.139em;margin:.463em 0 .818em;line-height:1.37}
+#screen-booth{grid-area:proj;position:relative;align-self:center;width:100%;max-width:100%}
+.gate{position:relative;aspect-ratio:1.322;min-height:0;display:grid;grid-template:100%/100%;place-items:center;background:#030c14;box-shadow:0 .829em 2.92em #02091567,inset 0 0 0 .25em #04141c,0 0 0 1px #051925,0 0 0 2px #dfbe826e}
+.gate:before,.gate:after{content:"";height:.441em;z-index:2;pointer-events:none;position:absolute;left:.628em;right:.628em;background:repeating-linear-gradient(to right,#edd7a866 0 .647em,transparent .647em 1.318em);opacity:.772}
+.gate:before{top:.688em}.gate:after{bottom:.688em}
+.framer{display:grid;position:relative;width:100%;height:100%;padding:1.668em .487em;grid-template:100%/100%;place-items:center}
+.framer>*{display:block;grid-area:1/1;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain}
+#still{background:transparent}
+#screen{background:#030c14;user-select:auto;touch-action:auto}
+.projector-track{display:flex;align-items:center;font:italic 500 .911em var(--roman);gap:1.222em;letter-spacing:.04em;line-height:2.2;color:var(--lamp);margin-top:.644em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#strip-end{font-weight:400;color:var(--soft)}
+#spool{appearance:none;-webkit-appearance:none;flex:1;width:0;height:2.741em;margin:0;padding:0;cursor:ew-resize;touch-action:none;background:linear-gradient(to right,var(--lamp) var(--film,42%),#d1b69375 0)center/100% 1px no-repeat,repeating-linear-gradient(to right,#e7c58996 0 1px,transparent 1px 5.55556%)center/100% .618em no-repeat;border:0}
+#spool::-webkit-slider-thumb{-webkit-appearance:none;width:.641em;height:1.092em;background:var(--lamp);border:1px solid #071c27;box-shadow:0 0 0 1px var(--lamp)}
+#spool::-moz-range-thumb{width:.58em;height:1.08em;background:var(--lamp);border:1px solid #071c27;border-radius:0;box-shadow:0 0 0 1px var(--lamp)}
+#strip-info{color:var(--soft);text-align:center;font:400 .792em/1.52 var(--sans);letter-spacing:.07em;min-height:1.5em}
+#projector[data-state=ready] #spool,#projector[data-state=ready] #leader,#projector[data-state=ready] #strip-end{visibility:hidden}
+#projector[data-state=ready] .projector-track{height:.521em}
+.printlab{grid-area:type;align-self:start;width:100%;min-width:0}
+#projector .setting{display:flex;align-items:center;justify-content:space-between;font-size:.916em;letter-spacing:.037em;font-weight:500;color:var(--soft);line-height:1.551}
+#howmany{font:italic 400 1.068em var(--roman);letter-spacing:.091em;color:var(--lamp)}
+.inkpen{margin:.317em auto .878em;border-bottom:1px solid #deb570a9}
+.inkpen:focus-within{border-bottom-color:#ffe4a5}
+#inscription{background:none;width:100%;display:block;color:#ffefd4;font:600 1.117em/2.069 var(--song);letter-spacing:.047em;min-width:0;user-select:text;-webkit-user-select:text;touch-action:auto;padding:0;caret-color:var(--lamp);border:0;outline:none}
+#inscription::placeholder{font-size:.914em;color:#ffefdc80}
+#inscription:disabled{opacity:.72;-webkit-text-fill-color:var(--mist)}
+#rollScore{width:100%;display:flex;justify-content:space-between;align-items:stretch;height:clamp(63px,4.621em,121px);text-shadow:none;position:relative;color:#173438;background:linear-gradient(175deg,#eed7ab,#fdf0cd 44%,#eecf99 104%);box-shadow:0 .32em .92em #03090f4e,inset 0 0 0 1px #eed9b4;clip-path:polygon(.471em 0,calc(100% - .471em) 0,100% .471em,100% calc(100% - .471em),calc(100% - .471em) 100%,.471em 100%,0 calc(100% - .471em),0 .471em)}
+#rollScore:focus-visible{outline:2px solid #ffdda1;outline-offset:-4px}
+#piano-roll{display:block;min-width:0;flex:1;width:1px;height:100%}
+#test-key{align-self:center;width:3.71em;display:flex;flex-direction:column;align-items:center;gap:.379em;border-left:1px dashed #82391e87;padding:.333em 0;color:#853b1f}
+#test-key b{font-size:.76em;font-weight:700;letter-spacing:.1em;line-height:1.323}
+#rollScore:hover #test-key{color:#ab3211}
+#rollScore:disabled{opacity:1}
+#rollScore:disabled #test-key{opacity:.421}
+#projector #strip-meaning{font-size:.817em;margin-top:.713em;min-height:1.4em}
+#shapes{display:flex;gap:1.831em;margin:1.329em 0 1.493em;line-height:1}
+#shapes button{font-size:.944em;display:inline-flex;align-items:center;gap:.643em;letter-spacing:.096em;min-height:max(36px,2.362em);font-weight:600;color:var(--soft)}
+#shapes s{width:1.418em;height:.871em;border:1.461px solid currentColor}
+#shapes button:nth-child(2) s{width:.849em;height:1.339em}
+#shapes button:nth-child(3) s{width:1.111em;height:1.111em}
+#shapes [aria-pressed=true],#shapes button:hover{color:var(--lamp)}
+#shapes [aria-pressed=true] s{background:var(--lamp);box-shadow:inset 0 0 0 2px #0c2330}
+#shapes [aria-pressed=true]:disabled{opacity:.789}
+.copy-controls{display:flex;align-items:center;gap:1.537em}
+.copy-controls .gilt{font-size:1em;min-width:0;letter-spacing:.16em;height:3.211em;min-height:44px;gap:.836em}
+#tear,#retake{font-size:.914em}
+#print-note{font-size:.752em;margin-top:1em;line-height:1.72;letter-spacing:.047em;min-height:1.72em}
+#film-invite{color:var(--lamp)}
+#film-invite[hidden]+em{display:none}
+#preview .choices{gap:1.913em}
+#projector[data-state=busy] .gate{box-shadow:0 0 2em #f6cb7224,inset 0 0 0 .25em #04141c,0 0 0 1px #051925,0 0 0 2px #dfbe8283}
+@media(min-aspect-ratio:1/1) and (max-width:1000px){
+ #projector{padding:clamp(25px,3.683vw,43px);width:92vw;font-size:14px}
+ .cinemahall{grid-template-columns:minmax(0,1.187fr) minmax(0,1fr);column-gap:3.171vw}
+ .gate{aspect-ratio:1.08}
+ #screen-title{font-size:1.879em}
+ #shapes{gap:1.37em}
+ #answer .answer-next{gap:0}
+ #answer .answer-next .plain{font-size:13px;letter-spacing:.04em}
+ #answer .answer-next em{margin:0 .683em}
+}
+@media(max-aspect-ratio:111/100),(max-width:673px){
+ #projector{width:min(90vw,675px);max-width:96vw;max-height:94vh;padding:clamp(24px,6.316vw,51px) clamp(20px,5.82vw,42px);font-size:clamp(14px,1.9vh,21px)}
+ #projector .close{right:.936em;top:.751em}
+ .cinemahall{grid-template-areas:"header" "proj" "type";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:.799em}
+ #screen-head .microline{font-size:.789em;letter-spacing:.137em}
+ #screen-title{font-size:clamp(22px,5.984vw,31px);margin:.351em 0 0}
+ .gate{aspect-ratio:auto;width:100%;height:min(28.961vh,76vw,393px)}
+ #projector[data-aspect="1"] .gate,#projector[data-aspect="2"] .gate{height:min(35.913vh,96vw,439px)}
+ #projector[data-state=ready] .gate{height:min(40.116vh,94vw,449px)}
+ .gate:before,.gate:after{height:.349em}
+ .gate:before{top:.51em}.gate:after{bottom:.51em}
+ .framer{padding:1.22em .311em}
+ .projector-track{margin-top:.173em;line-height:2.053}
+ #spool{height:2.611em}
+ #strip-info{font-size:12px}
+ #screen-booth{padding-top:.113em}
+ #projector .setting{font-size:.84em}
+ #inscription{font-size:max(16px,1.083em);letter-spacing:.012em}
+ .inkpen{margin:.13em 0 .676em}
+ #rollScore{height:clamp(54px,7.21vh,87px)}
+ #projector #strip-meaning{margin-top:.551em;font-size:max(12px,.782em)}
+ #shapes{margin:.449em 0 .667em;justify-content:space-evenly;gap:0}
+ .copy-controls{justify-content:center}
+ #print-note{font-size:max(11.7px,.758em);margin-top:.813em;text-align:center}
+ #preview .choices{gap:1.273em}
+ #preview .choices .act{font-size:13px;gap:.39em;letter-spacing:.031em}
+ #preview .choices:has(#make-film:not([hidden])){flex-wrap:wrap;row-gap:.321em}
+}
+@media(min-aspect-ratio:111/100) and (max-height:551px){
+ #projector{padding:3.27vw;max-height:93vh;width:91.59vw;font-size:13px}
+ #projector .close{top:.841em;right:.873em}
+ #screen-head .microline{display:none}
+ #screen-title{font-size:1.761em;margin:0 0 .633em}
+ #shapes{margin:.317em 0 .581em}
+ #rollScore{height:56px}
+ #projector .setting{font-size:12px}
+ #projector #strip-meaning{margin-top:.37em}
+ .inkpen{margin:.17em 0 .592em}
+ .copy-controls{gap:1.163em}
+ .copy-controls .gilt{font-size:14px;height:3em}
+ #answer .answer-next .plain{font-size:12px}
+}
+@media(max-height:690px) and (max-aspect-ratio:111/100){
+ .gate{height:min(27vh,76vw)}
+ #screen-head .microline{display:none}
+ #screen-title{margin-top:0}
+ #screen-booth{padding-top:0}
+ #projector .close{right:.883em;top:.858em}
+ #projector .setting{font-size:12px}
+ .cinemahall{gap:.63em}
+ .copy-controls .gilt{font-size:14px}
+}
+
+/* Fit both reels in a small projection booth. A short phone can be used
+   in either direction, even while the keyboard takes some of the space. */
+#projector .gate {width:100%;max-height:min(69vh,calc(93vh - 7em - clamp(60px,8.332vw,192px)))}
+#projector[data-kind=stars] #spool{background-size:100% 1px,50% .618em;background-repeat:no-repeat,repeat-x}
+@media(max-aspect-ratio:111/100),(max-width:673px){
+ #projector .gate{max-height:none}
+}
+@media(min-aspect-ratio:111/100) and (min-width:536px) and (max-height:551px){
+ #projector{padding:clamp(18px,5.24vh,30px) 3.11vw;max-height:94vh;width:94vw;font-size:13px}
+ .cinemahall{grid-template-columns:minmax(0,1.22fr) minmax(231px,1fr);grid-template-rows:auto 1fr;grid-template-areas:"proj header" "proj type";gap:0 3.125vw}
+ #screen-title{font-size:1.728em;line-height:1.32;margin:.05em 0 .5em}
+ #projector .gate{aspect-ratio:auto;max-height:calc(94vh - 2 * clamp(18px,5.24vh,30px) - 5.57em);min-height:124px}
+ #projector[data-aspect] .gate{height:44vw}
+ #projector .close{top:.65em;right:.753em}
+ #projector #print-note{margin-top:.572em;font-size:11.6px}
+ #strip-info{font-size:11px}
+ .projector-track{margin-top:.5em}
+ #shapes{justify-content:flex-start;gap:1.262em;margin:.28em 0 .556em}
+ #inscription{font-size:16px;letter-spacing:.024em;line-height:1.96}
+ .copy-controls{justify-content:flex-start}
+ #rollScore{height:54px}
+ #retake{gap:.365em;letter-spacing:.03em}
+}
+@media(min-aspect-ratio:111/100) and (min-width:536px) and (max-height:372px){
+ #projector{padding:17px 3.11vw}
+ #screen-title{font-size:1.542em;margin:.11em 0 .227em}
+ #projector #strip-meaning{margin-top:.283em;font-size:11.6px}
+ #rollScore{height:50px}
+ .inkpen{margin:.067em 0 .366em}
+ #shapes{margin:.1em 0 .389em}
+ #projector .copy-controls .gilt{height:2.967em;font-size:13.25px}
+ #projector #print-note{margin-top:.48em}
+}
+@media(max-aspect-ratio:111/100) and (max-height:755px),(max-width:535px) and (max-height:755px){
+ #projector{padding:clamp(19px,3.195vh,24px) clamp(18px,5.82vw,40px);max-height:95vh;font-size:14px}
+ #projector .close{top:.763em}
+ #screen-head .microline{display:none}
+ #screen-title{margin-top:0}
+ .cinemahall{gap:.644em}
+ #projector .gate,#projector[data-aspect] .gate{height:clamp(125px,calc(91.1vh - 376px),min(33.37vh,72vw))}
+ #projector[data-state=ready][data-aspect] .gate{height:clamp(148px,calc(91.6vh - 344px),min(37.42vh,75vw))}
+ #spool{height:2.251em}
+ .projector-track{margin-top:.067em}
+ #strip-info{font-size:11.7px;letter-spacing:.041em}
+ #inscription{line-height:1.926}
+ #print-note{margin-top:.584em;letter-spacing:.032em;font-size:11.69px}
+ .inkpen{margin:.039em 0 .578em}
+ #shapes{margin:.18em 0 .488em}
+ #projector #strip-meaning{margin-top:.472em}
+}
+@media(max-aspect-ratio:111/100) and (max-height:616px),(max-width:535px) and (max-height:616px){
+ #projector{padding-top:17px;padding-bottom:17px}
+ #screen-title{font-size:21px}
+ .cinemahall{gap:.48em}
+ #projector #rollScore{height:50px}
+ #projector #strip-meaning{margin-top:.367em}
+ #shapes{margin:.057em 0 .416em}
+ #projector .close{top:.612em}
+}
+
+@media(min-height:756px) and (max-aspect-ratio:111/100),(min-height:756px) and (max-width:673px){
+ #projector{padding-block:clamp(24px,min(5.97vw,3.78vh),47px);font-size:clamp(14px,1.823vh,21px)}
+ #projector[data-aspect="1"] .gate,#projector[data-aspect="2"] .gate{height:min(33.2vh,92.3vw,439px)}
+ #projector[data-state=ready][data-aspect] .gate{height:min(36.36vh,95vw,457px)}
+ #screen-title{font-size:clamp(22px,min(5.984vw,3.21vh),31px)}
+}
+@media(max-height:344px) and (min-aspect-ratio:111/100) and (min-width:536px){
+ #projector .copy-controls .gilt{min-height:39px}
+ #projector #print-note{margin-top:.318em}
+ .inkpen{margin:0 0 .265em}
+ #shapes button{min-height:33px}
+ #projector[data-state=busy] #print-note{font-size:10.72px}
+}
+

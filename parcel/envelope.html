@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07121b">
+<title>鲸渡 · 一封发条信</title>
+<!-- emblem -->
+<!-- style -->
+</head>
+<body data-loading data-scene="cover">
+<main id="case" aria-label="鲸渡 · 发条信">
+ <div id="print" aria-hidden="true">
+  <img id="vessel" alt=""><img id="cylinder" alt=""><div id="plaque"></div>
+ </div>
+ <canvas id="stage" aria-label="鲸背上的一座小城与两头鲸，都装在八音匣上。" role="img"></canvas>
+ <div id="shade"></div>
+ <div id="sight" role="application" aria-label="拖动旋转，滚轮或双指缩放。也可用方向键和加减号。按空格播放。" tabindex="-1"></div>
+ <button id="keyhole" aria-label="转动底座左侧的发条" title="转动发条" tabindex="-1" hidden></button>
+ <header>
+  <div id="house"><span id="emblem"></span><b>夜航邮局</b><em>Nº &nbsp;063</em></div>
+  <div id="settings">
+   <button id="write" hidden><i data-i="pen"></i><span>回去刻字</span></button>
+   <button class="round" id="sound" aria-label="静音" title="静音"><i data-i="music"></i></button>
+   <button class="round" id="wide" aria-label="全屏" title="全屏"><i data-i="full"></i></button>
+   <button class="round" id="leave" aria-label="离开发条信" title="离开发条信" hidden><i data-i="x"></i></button>
+  </div>
+ </header>
+ <section id="sleeve" hidden>
+  <div class="sutra"><i data-i="mail"></i><span><bdi id="sender"></bdi> 的发条信</span></div>
+  <h1><small>致</small><bdi id="addressee"></bdi></h1>
+  <p>等它唱完两遍，<br>就能读到底座上刻的信。</p>
+  <div class="choices">
+   <button id="wind" class="warm">
+    <svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="1.88" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 15c0-2-2-9-5-11-5.2-4-12 1.8-8 7.2 2.1 2.9 9 3.8 13 3.8Zm0 .2c0 2-2 9-5 11-5.2 4-12-1.8-8-7.2 2.1-2.9 9-3.8 13-3.8Zm0 0h18m-4 0v-5m4 5v-3M19 11v8m3-8v8"/></svg>
+    <span>上发条</span>
+   </button>
+   <button id="unseal"><span>直接读信</span><i data-i="right"></i></button>
+  </div>
+ </section>
+ <section id="compass" aria-label="八音匣" hidden>
+  <div id="rail">
+   <button id="toggle" aria-label="暂停" title="暂停"><i data-i="pause"></i></button>
+   <div id="meter">
+    <div id="punches"><b></b></div>
+    <input type="range" min="0" max="27.734" step=".01" value="0" aria-label="乐曲进度" id="seek">
+   </div>
+   <time id="duration" aria-hidden="true">0:00</time>
+  </div>
+  <div id="mount" role="group" aria-label="选择机位">
+   <button data-view="tour"><i data-i="film"></i><span>跟拍</span></button>
+   <button data-view="desk"><i data-i="orbit"></i><span>全景</span></button>
+   <button data-view="music"><i data-i="song"></i><span>机芯</span></button>
+   <button data-view="letter"><i data-i="mail"></i><span>读信</span></button>
+  </div>
+ </section>
+ <section id="send" hidden>
+  <button id="shore" hidden>回到渡口<i data-i="right"></i></button>
+  <button id="overnight" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.6" r="1.72"/><circle cx="6.6" cy="12" r="1.72"/><circle cx="12" cy="17.4" r="1.72"/><circle cx="17.4" cy="12" r="1.72"/><circle cx="12" cy="12" r=".82"/></svg>这一夜</button>
+  <button id="credit" title="用文字阅读"><i data-i="book"></i>看大字</button>
+ </section>
+ <section id="author" hidden>
+  <div id="tools">
+   <h2>写一封发条信</h2>
+   <div id="pair">
+    <label for="to"><span>致</span><input id="to" placeholder="收信人" maxlength="220" autocomplete="off"></label>
+    <label for="from"><span>署名</span><input id="from" placeholder="夜航邮局" maxlength="220" autocomplete="off"></label>
+   </div>
+   <div id="wood">
+    <label for="message"><span>刻在底座上的话</span><small id="count">0 / 36</small></label>
+    <textarea id="message" rows="3" maxlength="1000" placeholder="在这里留下一句话" autocomplete="off" aria-describedby="count"></textarea>
+   </div>
+   <div id="tunes">
+    <div role="group" aria-label="选择乐谱">
+     <button data-score="whale">鲸渡原曲</button>
+     <button data-score="words">按字作曲</button>
+     <button data-score="orbit" hidden>我的星环</button>
+    </div>
+    <button id="listen" aria-label="试听" title="试听"><i data-i="play"></i><span class="pips"></span></button>
+   </div>
+   <div id="commit" class="choices">
+    <button class="warm" id="keep"><i data-i="save"></i><span>保存发条信</span></button>
+    <button id="preview"><i data-i="view"></i><span>预览</span></button>
+   </div>
+   <div id="private"><span id="privacy">文件可离线打开，请自行转交。</span>
+    <button type="button" id="cast" hidden aria-label="保存刻字立体摆件，静音 USDZ" title="把刻字和乐谱做成立体摆件，静音 USDZ">
+     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.3" aria-hidden="true"><path d="M2 7 12 2 22 7v10l-10 5-10-5Zm0 0 10 5 10-5m-10 5v10M7 4.5l10 5"/></svg>
+     <span>存立体摆件</span><small>USDZ</small>
+    </button>
+   </div>
+  </div>
+ </section>
+ <dialog id="read" aria-label="底座上的刻字">
+  <div class="page">
+   <button id="fold" aria-label="合上" title="合上" class="round"><i data-i="x"></i></button>
+   <div><small>致　</small><bdi id="recipient"></bdi></div>
+   <p id="inscription" dir="auto"></p>
+   <footer><bdi id="signature"></bdi></footer>
+  </div>
+ </dialog>
+ <div id="messageBox" role="status" aria-live="polite"></div>
+ <div id="load"><i data-i="star"></i><span>夜航邮局</span></div>
+ <noscript>请用支持 JavaScript 的浏览器打开发条信。</noscript>
+</main>
+<!-- insert -->
+</body>
+</html>

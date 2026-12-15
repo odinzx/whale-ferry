@@ -1,0 +1,51 @@
+<dialog id="bioscope" aria-labelledby="bioscope-name">
+ <div id="auditorium">
+  <video id="picturehouse" controls playsinline preload="none" aria-label="鲸渡 · 原创动画短片"></video>
+  <div id="lostfilm" hidden>
+   <i data-i="film"></i>
+   <h2>请把胶片放回放映机</h2>
+   <p>电影文件 <bdi>Whale-Film.mp4</bdi> 和这本航海簿放在同一文件夹里，就能直接放映。也可以从本机选取这部电影。</p>
+   <button id="choose-film" class="gilt"><span>选取影片</span><i data-i="right"></i></button>
+   <input hidden id="locate-film" type="file" accept="video/mp4,video/quicktime,video/webm">
+  </div>
+  <button class="plain" id="afterfilm" data-dock="voyage" hidden>动身去鲸背上<i data-i="right"></i></button>
+ </div>
+ <header>
+  <button id="leave-bioscope" class="plain" data-act="close"><i data-i="left"></i><span>回到渡口</span></button>
+  <h2 id="bioscope-name">鲸 渡 <small>01′ 36″</small></h2>
+  <button class="round" id="movie-size" data-dock="wide" title="全屏观看" aria-label="全屏观看"><i data-i="full"></i></button>
+ </header>
+</dialog>
+<dialog id="collection" aria-labelledby="cabinet-name">
+ <button class="round close" data-act="close" aria-label="合上珍藏"><i data-i="x"></i></button>
+ <div id="art-preview">
+  <a id="item-sample" href="Whale.usdz" download aria-label="取走鲸背八音匣" tabindex="-1"><img id="artifact" alt=""></a>
+  <div id="plinth" hidden>
+   <div id="pedestal" role="region" aria-label="八音匣的立体模型" tabindex="-1"></div>
+   <div id="plinth-controls" role="group" aria-label="端详八音匣">
+    <button data-plinth="0" aria-pressed="true">全景</button>
+    <button data-plinth="1" aria-pressed="false">机芯</button>
+    <button data-plinth="2" aria-pressed="false">翻面</button>
+    <button id="still-toggle" hidden title="暂停八音匣" aria-label="暂停八音匣" aria-pressed="true">
+     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zm7 0h3v14h-3Z"/><path d="M5 3v14l11-7Z"/></svg>
+    </button>
+   </div>
+  </div>
+ </div>
+ <section>
+  <p class="keeper-label">夜航邮局 <span>Nº &nbsp;063</span></p>
+  <h2 id="cabinet-name">从渡口带走</h2>
+  <div id="files" role="group" aria-label="选择藏品">
+   <button data-piece="0"><i>Ⅰ</i><span>鲸背八音匣</span><small>USDZ</small></button>
+   <button data-piece="1"><i>Ⅱ</i><span>首映海报</span><small>6K</small></button>
+   <button data-piece="2"><i>Ⅲ</i><span>海上壁纸</span><small>5K</small></button>
+   <button data-piece="3"><i>Ⅳ</i><span>造鲸手册</span><small>HTML</small></button>
+   <button data-piece="4"><i>Ⅴ</i><span>片场与源码</span><small>ZIP</small></button>
+  </div>
+  <div id="curator" aria-live="polite">
+   <p id="caption"></p>
+   <a class="plain" href="Whale.usdz" download id="object-link"><i data-i="save"></i><span>Whale.usdz</span></a>
+   <p class="in-folder">请把藏品文件和 Whale.html 放在同一文件夹。</p>
+  </div>
+ </section>
+</dialog>

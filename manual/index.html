@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f0df">
+<title>造鲸手册 · 夜航邮局</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23133f42'/%3E%3Cpath d='M32 6L37 27 56 32 37 37 32 58 27 37 8 32 27 27Z' fill='%23fae6b4'/%3E%3C/svg%3E">
+<!-- stock --></head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-6.5-6.5L20 12l-6.5 6.5"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M21 12H4m6.5-6.5L4 12l6.5 6.5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-test" viewBox="0 0 24 24"><path d="M12 2l1.94 7.8L21.5 12l-7.56 2.2L12 22l-1.94-7.8L2.5 12l7.56-2.2Z"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2 13v-2m4.1 5V8m4 12V4m4.1 13V7m4 8V9m3.8 4v-2"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 5h.8M8 5h13M3 12h.8M8 12h13M3 19h.8M8 19h13"/></symbol>
+ <symbol id="i-wide" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 3v5H3m18 0h-5V3m0 18v-5h5M3 16h5v5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+ <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 5v6h6M5 10a8 8 0 1 1 .2 5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke-width="1.2"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-4l1 1m0-5v5h-5M21 13a9 9 0 0 1-16 4l-1-1m0 5v-5h5"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="i-reveal" viewBox="0 0 24 24"><path d="M6 8l-4 4 4 4m12-8 4 4-4 4M12 1v22"/></symbol>
+ <symbol id="i-gain" viewBox="0 0 24 24"><path d="M2 5h8M16 5h6M2 12h3m6 0h11M2 19h11m6 0h3"/><circle cx="13" cy="5" r="2.4"/><circle cx="8" cy="12" r="2.4"/><circle cx="16" cy="19" r="2.4"/></symbol>
+</svg>
+<div class="volume">
+<header class="mast">
+ <button id="first" aria-label="造鲸手册，回到扉页"><img id="whale" alt=""><b>造鲸手册</b></button>
+ <div class="house"><span>夜航邮局</span><em>Nº 063</em></div>
+ <span class="mast-ornament"></span>
+ <button class="link" id="chapters" aria-haspopup="dialog"><svg><use href="#i-table"/></svg><span>目录</span></button>
+ <button class="icon" id="wide" aria-label="全屏" title="全屏"><svg><use href="#i-wide"/></svg></button>
+</header>
+<main id="pages" tabindex="-1" aria-label="互动图版">
+ <div class="loading"><span>正在装订</span></div>
+</main>
+<footer class="foot">
+ <button id="earlier" aria-label="上一页" class="link"><svg><use href="#i-prev"/></svg><span>上一页</span></button>
+ <nav id="tabs" aria-label="七张图版"></nav>
+ <span id="number"></span>
+ <button id="later" class="link"><span>下一页</span><svg><use href="#i-next"/></svg></button>
+</footer>
+</div>
+<dialog id="catalog" aria-labelledby="list-title">
+ <div class="jacket" aria-hidden="true"><img src="%%BINDING%%" alt=""></div>
+ <div class="index-page">
+ <div class="catalog-heading"><span><img id="seal" alt=""><b id="list-title">七张图版</b></span><button class="icon" aria-label="合上目录" id="close-list"><svg><use href="#i-close"/></svg></button></div>
+ <nav id="contents" aria-label="造鲸手册目录"></nav>
+ <p id="note">键盘 <kbd>←</kbd><kbd>→</kbd> 翻页　<kbd>F</kbd> 全屏</p>
+ </div>
+</dialog>
+<div id="alert" role="status" hidden></div>
+<noscript>打开 JavaScript，即可翻动《造鲸手册》。</noscript>
+<!-- signatures --></body></html>

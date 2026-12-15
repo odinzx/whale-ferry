@@ -1,0 +1,34 @@
+{
+  "name": "whale-ferry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "鲸渡 · 夜航邮局与造鲸手册",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node pier/build.cjs output/Whale.html final && node parcel/wrap.cjs output/Letter.html final",
+    "start": "node serve.cjs output Whale.html",
+    "box": "node parcel/wrap.cjs output/Letter.html final",
+    "unpack": "node manual/unbind.cjs",
+    "book": "node manual/press.cjs output/Whale-Book.html press",
+    "test": "npm run build && node tests/mesh.mjs && node tests/teeth.mjs && node tests/math.cjs && node tests/comb.mjs && node verify.cjs",
+    "test:browser": "npm run build && node browser.cjs",
+    "visit": "npm run init && npm run build && node tests/journey.cjs output/Whale.html night desk 0",
+    "debug": "node pier/build.cjs output/Debug.html debug",
+    "share": "node share/make.cjs",
+    "split": "node share/inputs.cjs",
+    "init": "node -e \"for(let n of ['output','proof','logs'])require('fs').mkdirSync(n,{recursive:true})\"",
+    "bench": "node tests/math.cjs && node tests/comb.mjs",
+    "test:journey": "npm run init && npm run build && node tests/journey.cjs output/Whale.html desk desk 0 && node tests/journey.cjs output/Whale.html mobile touch 0 && node tests/journey.cjs output/Whale.html flat flat 0"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

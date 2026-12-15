@@ -1,0 +1,48 @@
+<section id="cover" class="page" data-view="cover" aria-label="鲸渡 · 第七渡口">
+ <div id="foyer">
+  <div class="calligraphy">
+   <h1><img id="title" alt="鲸渡"></h1><img id="signature" alt="">
+   <p class="epigraph"><span>你去睡了。</span><span>鲸来接班。</span></p>
+  </div>
+  <button class="gilt" id="start" data-act="play"><span>登鲸夜航</span><i data-i="right"></i></button>
+  <div class="exits">
+   <button class="plain" id="feature" data-dock="film" aria-label="看电影，1 分 36 秒" title="看电影 · 01:36">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M10.65 7.68v10.64l8.2-5.32Z" fill="currentColor"/></svg><span>看电影</span><time>01:36</time>
+   </button>
+   <b></b>
+   <button class="plain" id="wander" data-act="roam"><span>只看风景</span></button>
+  </div>
+  <div id="again-wrap"><button class="plain quiet" id="again" data-act="reset">重新启航</button></div>
+ </div>
+ <button id="envelope" data-dock="post" aria-label="拆开 Astra 的发条信，致睡醒的你" title="拆开发条信">
+  <i data-i="mail"></i><span>致睡醒的你</span><i data-i="right"></i>
+ </button>
+ <nav id="till" aria-label="渡口">
+  <button id="shelf" data-dock="collection" class="plain" title="海报、壁纸、八音匣、造鲸手册、片场和源码">
+   <svg viewBox="0 0 30 26" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h24v13H3Zm0 0V7a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v3M7.6 3.22v19.62M22.3 3.22v19.62"/><path d="M12.5 9h5v5h-5Z" fill="#25353d"/></svg>
+   <span>珍藏</span>
+  </button>
+  <button id="keeper" data-dock="keep" class="plain" title="把渡口留作时钟 · C" aria-label="进入时钟模式">
+   <svg viewBox="0 0 26 26" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><circle cx="13" cy="14" r="10"/><path d="M13 4V1m-3 0h6M13 8v6l4.6 2.75"/></svg>
+   <span>守时</span><time id="local-time">23:59:53</time>
+  </button>
+ </nav>
+ <p id="edition"></p>
+ <section id="quiet-bay" aria-label="渡口时钟" inert>
+  <div id="reading" role="timer" aria-live="off">
+   <time class="wrist"><span id="local-h">23</span><i></i><span id="local-m">59</span><small id="local-s">53</small></time>
+   <div id="today"><span id="mdate"></span><b></b><span id="mday"></span></div>
+  </div>
+  <nav id="keeper-nav" aria-label="时钟设置">
+   <button class="plain" data-dock="keep" id="homeward" title="回到渡口 · Esc"><i data-i="left"></i><span>回到渡口</span></button>
+   <div>
+    <button class="plain" id="weather" data-dock="tint" title="切换天色 · T"><i data-i="sun"></i><span>随时间</span></button>
+    <button class="round" id="quiet-dial" data-dock="dial" title="隐藏时间 · H" aria-label="隐藏时间"><i data-i="watch"></i></button>
+    <button class="round" id="quiet-picture" data-dock="frame" aria-label="把这一刻存作壁纸" title="存作壁纸 · P"><i data-i="camera"></i></button>
+    <button class="round" id="quiet-sound" data-dock="music" title="打开声音 · M" aria-label="打开声音"><i data-i="mute"></i></button>
+    <button class="round" id="quiet-full" data-dock="full" title="全屏 · F" aria-label="全屏"><i data-i="full"></i></button>
+   </div>
+  </nav>
+  <p id="small-print">拖动写星光　·　点海面拨弦　·　点月亮换天色</p>
+ </section>
+</section>

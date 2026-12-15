@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#041420">
+<title>鲸渡 · 夜航邮局第 063 号</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2230'/%3E%3Ccircle cx='32' cy='32' r='25.7' fill='none' stroke='%23dcb677' stroke-width='1.8'/%3E%3Cpath fill='%23ffc569' d='M22,28a10,10,0,1,1,19,0Z'/%3E%3Cpath fill='%23ffe3ad' d='M11,38Q16,23,37,31Q45,35,47,27Q41,26,42,20Q47,20,49,23Q51,18,56,19Q55,25,51,27Q45,44,29,43Q15,44,11,38ZM23,38Q30,47,38,48Q37,41,28,38Z'/%3E%3Ccircle fill='%230b2230' cx='19' cy='36' r='1.2'/%3E%3C/svg%3E">
+<!-- style -->
+</head>
+<body data-mode="cover" data-loading>
+<main id="horizon" aria-label="鲸渡">
+ <div id="sea" aria-hidden="true"><canvas id="world"></canvas></div>
+ <div id="glass" aria-hidden="true"></div>
+ <canvas id="traces" aria-hidden="true"></canvas>
+ <div id="pan" tabindex="-1" role="application" aria-label="拖动环顾鲸背，滚轮或双指缩放。方向键也能环顾。"></div>
+ <header id="mast">
+  <button id="home" class="wordmark" data-act="home" aria-label="夜航邮局，回到封面">
+   <span id="emblem" aria-hidden="true"></span><span class="brand">夜航邮局</span><span class="no">Nº&nbsp; 063</span>
+  </button>
+  <button id="back" data-act="back" class="plain back"><i data-i="left"></i><span>回到鲸背</span></button>
+  <div id="clock" aria-label="离明天还有七秒">
+   <div class="timer"><i data-i="moon"></i><div class="digits"><span id="hour">23</span><b>:</b><span id="minute">59</span><b>:</b><span id="second">53</span></div></div>
+   <div id="stones" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
+  </div>
+  <div class="settings">
+   <button data-act="music" id="sound" class="round" aria-label="静音" title="静音"><i data-i="music"></i><i data-i="mute"></i></button>
+   <button data-act="help" class="round" aria-label="航海簿与设置" title="航海簿与设置"><i data-i="book"></i></button>
+   <button data-act="full" id="full" class="round" aria-label="全屏" title="全屏"><i data-i="full"></i></button>
+  </div>
+ </header>
+
+ <section id="cover" class="page" data-view="cover" aria-label="夜航邮局的邀请">
+  <div id="foyer">
+   <div class="calligraphy">
+    <h1><img id="title" alt="鲸渡"></h1>
+    <img id="signature" alt="">
+    <p class="epigraph"><span>你去睡了。</span><span>鲸来接班。</span></p>
+   </div>
+   <button class="gilt" id="start" data-act="play"><span>登鲸夜航</span><i data-i="right"></i></button>
+   <button id="wander" class="plain linebtn" data-act="roam"><span>只看风景</span></button>
+   <div id="again-wrap"><button class="plain quiet" id="again" data-act="reset">重新启航</button></div>
+  </div>
+  <p id="edition"></p>
+ </section>
+ <section id="deck" class="page" data-view="deck" aria-label="鲸背">
+  <svg id="leads" aria-hidden="true">
+   <g><path/><circle r="3.5"/></g><g><path/><circle r="3.5"/></g><g><path/><circle r="3.5"/></g>
+  </svg>
+  <button class="call" data-act="station" data-id="0"><i data-i="rail"></i><span>夜班车</span><b></b></button>
+  <button class="call" data-act="station" data-id="1"><i data-i="song"></i><span>回声塔</span><b></b></button>
+  <button class="call" data-act="station" data-id="2"><i data-i="sun"></i><span>日轮</span><b></b></button>
+  <div id="mission">
+   <p id="advice">点亮三处灯火，找回六秒。</p>
+   <p id="gesture">拖动环顾 <em></em> 滚轮靠近</p>
+   <button class="gilt" id="last" data-act="write"><span>最后一秒</span><i data-i="right"></i></button>
+  </div>
+  <button id="straight" class="plain minor" data-act="restore"><i data-i="compass"></i><span>回到全景</span></button>
+  <button id="deck-wander" class="plain minor" data-act="roam"><i data-i="view"></i><span>看风景</span></button>
+ </section>
+ <section id="instrument" class="page" data-view="instrument" aria-labelledby="instrument-title">
+  <div id="electric">
+   <div id="work-text">
+    <p id="plot"></p>
+    <h2 id="instrument-title"></h2>
+    <p id="instructions"></p>
+   </div>
+   <div id="die">
+    <canvas id="toy" width="1440" height="1440" tabindex="0" role="application" aria-describedby="instructions feedback night-reader"></canvas>
+    <p class="visually-hidden" id="night-reader" role="status" aria-live="polite" aria-atomic="true"></p>
+   </div>
+   <div id="work-actions">
+    <button id="star-letter" data-act="orbit" class="act" hidden><i data-i="mail"></i><span>拆开第二封信</span><i data-i="right"></i></button>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div id="helper" class="choices">
+     <button class="act" data-act="hint"><i data-i="hint"></i><span>提示一步</span></button>
+     <button class="act" data-act="assist"><i data-i="hand"></i><span>请邮差帮忙</span></button>
+     <button class="act" data-act="retry" id="retry"><i data-i="undo"></i><span>复原</span></button>
+    </div>
+    <div id="recorder" class="choices">
+     <button class="act" data-act="record" id="rec"><i data-i="record"></i><span>录一段</span></button>
+     <button class="act" data-act="listen" id="listen"><i data-i="play"></i><span>回放</span></button>
+     <button class="act" data-act="listen-save" id="song-save"><i data-i="save"></i><span>存为音乐</span></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="cinema" class="page" data-view="intro award sunrise" aria-label="夜航放映">
+  <p id="subtitle" class="super" aria-live="polite"></p>
+  <button id="skip" data-act="skip" class="plain minor"><span>跳过</span><i data-i="skip"></i></button>
+ </section>
+ <section id="write" class="page" data-view="write" aria-labelledby="write-title">
+  <form id="mail" autocomplete="off">
+   <div class="microline"><i data-i="pen"></i><span>第七秒</span></div>
+   <h2 id="write-title">这一秒，留给你。</h2>
+   <label for="words">想给明早的自己捎句话吗？</label>
+   <div class="under"><input id="words" type="text" maxlength="180" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="写在这里，也可以留白" aria-describedby="secret"><small id="counter">0 / 18</small></div>
+   <p id="secret">信只留在这台设备上。</p>
+   <button type="submit" id="send" class="gilt"><span>交给鲸</span><i data-i="right"></i></button>
+  </form>
+ </section>
+ <section id="reply" class="page" data-view="reply" aria-labelledby="response">
+  <div id="answer">
+   <div class="microline"><i data-i="sun"></i><span>清晨六点半</span></div>
+   <h2 id="response">已送达，早安。</h2>
+   <p>你留在昨夜的句号，<br>成了今天的太阳。</p>
+   <button id="take" class="gilt" data-act="postcard"><span>收下明信片</span><i data-i="mail"></i></button>
+   <div class="answer-next"><button class="plain minor" data-act="movie" id="film-invite" hidden>做成短片</button><em></em><button class="plain minor" data-act="roam">自由航行</button><em></em><button id="againSun" class="plain minor" data-act="repeat">重看日出</button></div>
+  </div>
+ </section>
+
+ <section id="roam" class="page" data-view="roam" aria-label="自由航行">
+  <div id="looks" class="viewfinder">
+   <button class="round" aria-label="上一处" data-act="previous"><i data-i="left"></i></button>
+   <div class="select"><span id="angle-name">鲸背全景</span><i data-i="down"></i><select id="angle" aria-label="切换视角"></select></div>
+   <button class="round" aria-label="下一处" data-act="next"><i data-i="right"></i></button>
+  </div>
+  
+  <div id="options">
+   <div id="daylight">
+    <button class="round" data-act="moon" aria-label="切至夜晚"><i data-i="moon"></i></button>
+    <input id="sky" type="range" min="0" max="1000" step="1" value="0" aria-label="从月夜到日出">
+    <button class="round" data-act="sun" aria-label="切至清晨"><i data-i="sun"></i></button>
+   </div>
+   <em></em>
+   <div id="object-tools" class="choices">
+    <button class="act" id="auto" data-act="auto"><i data-i="orbit"></i><span>环游</span></button>
+    <button class="act" id="parts" data-act="parts"><i data-i="explode"></i><span>拆看</span></button>
+    <button class="act" data-act="piano"><i data-i="song"></i><span>弹琴</span></button>
+    <button class="act" data-act="shot"><i data-i="camera"></i><span>拍照</span></button>
+   </div>
+  </div>
+  <button class="round" data-act="restore" id="resetcam" aria-label="回到全景" title="回到全景"><i data-i="compass"></i></button>
+ </section>
+ <section class="page" id="orbit" data-view="orbit" aria-label="第二封信">
+  <canvas width="2" height="2" id="polar" tabindex="0" role="application" aria-label="星环留声机。拖动转向，滚轮拉近。按回车键刻谱。"></canvas>
+  <p class="super" id="whisper"></p>
+  <button id="skip-letter" data-act="o-skip" class="plain minor"><span>跳过</span><i data-i="skip"></i></button>
+  <div id="observation" hidden>
+   <div class="offprint">
+    <p class="tiny-orbit"><i data-i="mail"></i>第二封信</p>
+    <h2>星环留声机</h2>
+   </div>
+   <div id="orrery-tools">
+    <button id="star-encore" class="act" data-act="o-encore"><i data-i="undo"></i><span>重看</span></button>
+    <button id="star-home" class="act" data-act="o-center"><i data-i="compass"></i><span>复位</span></button>
+    <button id="star-shot" data-act="shot" class="act"><i data-i="camera"></i><span>拍照</span></button>
+    <button id="star-edit" class="gilt" data-act="o-pencil"><i data-i="pen"></i><span>刻下旋律</span></button>
+   </div>
+  </div>
+  <div id="score-tools" hidden>
+   <div id="sky-chord">
+    <p class="tiny-orbit"><i data-i="orbit"></i><span>星环留声机</span></p>
+    <h2>给星星写首歌</h2>
+    <p id="sky-manual">点亮一个圆点，加一个音。<br>唱针绕过它，星星就会唱。</p>
+   </div>
+   <div class="tune-tools">
+    <div id="indicator"><span id="record-bar" aria-hidden="true"></span><span id="number-on"></span></div>
+    <div id="latitude">
+     <button id="star-go" data-act="o-suspend" class="act"><i data-i="pause"></i><span>暂停</span></button>
+     <button id="star-undo" data-act="o-undo" class="act"><i data-i="undo"></i><span>撤回</span></button>
+     <button id="star-zero" data-act="o-clear" class="act"><span>清空</span></button>
+    </div>
+    <div id="library">
+     <button data-act="o-original" class="act" title="重放最初的六个音"><i data-i="song"></i><span>原曲</span></button>
+     <button id="arrange" data-act="o-quantize" title="按音符前后的间隔，把刚才弹的曲子压进一圈" class="act"><span>用我的录音</span></button>
+     <button id="stereo" data-act="o-wav" class="act"><i data-i="save"></i><span>存为音乐</span></button>
+    </div>
+   </div>
+   <button id="listen-ring" data-act="o-pencil" class="gilt"><span>回去听</span><i data-i="right"></i></button>
+  </div>
+  <p id="conductor" role="status" aria-live="polite" class="visually-hidden"></p>
+ </section>
+ <section id="atlas" class="page" data-view="atlas" aria-labelledby="plate-title">
+  <div id="folio-heading">
+   <div class="folio-edition"><span id="plate-edition">夜航邮局　藏图第六十三号</span></div>
+   <div class="plate-titlebar"><h2 id="plate-title">鲸背构造图</h2><img alt="" id="folio-seal"></div>
+   <p id="plate-copy"></p>
+   <div id="regulation">
+    <label for="regulator"><span id="plate-unit">分合</span><output id="readout" for="regulator">100%</output></label>
+    <input type="range" id="regulator" min="0" max="100" step="1" value="100">
+   </div>
+   <p id="plate-help">拖动转向，点图中部件名细看。</p>
+  </div>
+  <div id="plate-labels">
+   <svg id="callouts" aria-hidden="true"><g><path/><circle/></g><g><path/><circle/></g><g><path/><circle/></g><g><path/><circle/></g></svg>
+   <button data-act="layer" data-id="1"><b>Ⅰ</b><span>天文钟</span><i data-i="right"></i></button>
+   <button data-act="layer" data-id="2"><b>Ⅱ</b><span>灯 市</span><i data-i="right"></i></button>
+   <button data-act="layer" data-id="3"><b>Ⅲ</b><span>铁 道</span><i data-i="right"></i></button>
+   <button data-act="layer" data-id="4"><b>Ⅳ</b><span>长 鲸</span><i data-i="right"></i></button>
+  </div>
+  <nav id="drawer-nav" aria-label="浏览构造图">
+   <button data-act="prev-leaf" aria-label="上一图"><i data-i="left"></i></button>
+   <button data-act="layer" data-id="0"><i data-i="explode"></i><span>总图</span></button>
+   <button data-act="next-leaf" aria-label="下一图"><i data-i="right"></i></button>
+  </nav>
+  <div id="art-controls">
+   <button class="ink-switch" data-act="pigment"><i data-i="pen"></i><span>设色</span></button>
+   <button class="ink-switch" data-act="wheel"><i data-i="orbit"></i><span>自转</span></button>
+   <button data-act="rewind" aria-label="恢复视角与初始参数" title="恢复视角与初始参数"><i data-i="undo"></i><span>还原</span></button>
+   <button class="print-switch" data-act="print"><i data-i="save"></i><span>收下图纸</span></button>
+  </div>
+ </section>
+ <div id="tip" role="status" aria-live="polite"></div>
+ <div id="curtain"></div>
+</main>
+
+<dialog id="book" class="popup">
+ <button class="round close" data-act="close" aria-label="合上航海簿"><i data-i="x"></i></button>
+ <div id="reader">
+  <div class="microline"><i data-i="book"></i><span>夜航邮局　Nº 063</span></div>
+  <h2>航海簿</h2>
+  <div class="sections">
+   <button data-act="chapter" data-id="0" aria-pressed="true">怎么玩</button>
+   <button data-act="chapter" data-id="1" aria-pressed="false">制作手记</button>
+   <button data-act="chapter" data-id="2" aria-pressed="false">设置</button>
+  </div>
+  <div class="chapter" id="how">
+   <div class="reading">
+    <p>离午夜还差七秒。邮局借走六秒来造一个清晨，剩下一秒，等你亲手寄出。</p>
+    <p>登鲸后，点夜班车、回声塔和日轮。三处机关可以按任意次序打开。卡住时，试试「提示一步」，也可以请邮差代劳。</p>
+    <p>「只看风景」可以直接逛整座城。试着坐上火车，拨一拨风车，碰一下鲸的额头。点「拆看」可以展开构造图，让火车倒着开。铜管琴能把弹出的旋律存成音乐。</p>
+    <p id="riddlehelp">车上还有一封信。在「只看风景」里点「弹琴」，按纸带上的图案弹一遍就能拆开。明信片上的邮编也能弹。</p>
+    <div class="depart">
+     <button id="film-book" class="act" data-act="movie" hidden><i data-i="film"></i><span>去放映室做短片</span></button>
+     <button id="parcel-book" class="act" data-act="parcel"><i data-i="mail"></i><span>写一封发条信</span></button>
+    </div>
+    <p class="fine" id="keys-help">拖动环顾，滚轮或双指缩放。按住 Shift 拖动可以平移。数字键 1 至 3 进站，方向键移动，空格确认，Esc 返回，M 切换声音。</p>
+   </div>
+  </div>
+  <div class="chapter" hidden>
+   <div class="reading">
+    <p>你说「我去睡了」。我接班时，钟上是十二月十四日 23:59:53。离明天还有七秒，我把这七秒借了过来。</p>
+    <p>先搭好鲸背上的一圈铁轨，才敢盖房子。否则火车转过弯，小邮差刚伸出去的手，就要碰到车窗了。</p>
+    <p>「惊艳我一下？」五个字，一个问号，每个分到一个音。它们也是回信上的邮编 265798，可以在铜管琴上弹。按键依次是 A D S J L K。</p>
+    <p class="initials">写给昨夜的你　·　Astra</p>
+   </div>
+  </div>
+  <div class="chapter" id="prefs" hidden>
+   <label><span>画面细节</span><select id="quality"><option value="auto">自动</option><option value="fine">精细</option><option value="light">轻量</option></select></label>
+   <label><span>减少动态效果</span><input type="checkbox" id="calm"></label>
+   <label><span>音乐与音效</span><input type="checkbox" id="volume"></label>
+   <p id="available" class="fine"></p>
+   <button data-act="reset" class="plain reset">清除本次进度并重新启航</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="dispatch" aria-label="写一封发条信">
+ <button id="dispatch-cancel" data-act="close" class="round close" aria-label="关闭发条信"><i data-i="x"></i></button>
+ <p id="transit" role="status">正在打开发条信</p>
+</dialog>
+<dialog id="confirm" class="popup">
+ <button class="round close" data-act="close" aria-label="取消"><i data-i="x"></i></button>
+ <div class="reading"><h2>重新启航？</h2>
+  <p>本地保存的关卡进度和回信会被清空。已经下载的照片、影片、明信片和音乐都会保留。</p>
+  <div class="choices"><button class="act" data-act="close">取消</button><button data-act="restart" class="gilt"><span>重新启航</span></button></div>
+ </div>
+</dialog>
+<dialog id="preview" class="popup">
+ <button class="round close" data-act="close" aria-label="合上"><i data-i="x"></i></button>
+ <div class="microline"><i data-i="mail"></i><span id="proof-title">夜航邮局　·　明信片</span></div>
+ <div id="exhibit"><img alt="明信片预览" id="proof"></div>
+ <div class="choices">
+  <button id="make-film" class="act" data-act="movie" hidden><i data-i="film"></i><span>做成短片</span></button>
+  <button id="adjust" class="act" data-act="flip"><i data-i="flip"></i><span>翻到背面</span></button>
+  <button id="save" class="gilt" data-act="save"><span>保存正反面</span><i data-i="save"></i></button>
+ </div>
+ <p id="proof-legend" class="fine"></p>
+ <button id="parcel-proof" data-act="parcel" class="act" hidden><i data-i="mail"></i><span>把这句话刻进八音匣</span><i data-i="right"></i></button>
+</dialog>
+<dialog id="projector" class="popup" aria-labelledby="screen-title">
+ <button class="round close" data-act="close" aria-label="离开放映室"><i data-i="x"></i></button>
+ <div class="cinemahall">
+  <header id="screen-head">
+   <div class="microline"><i data-i="film"></i><span>夜航邮局　·　放映室</span></div>
+   <h2 id="screen-title">一封会唱的信</h2>
+  </header>
+  <section id="screen-booth" aria-label="信件试映">
+   <div class="gate">
+    <div class="framer">
+     <canvas id="still" width="960" height="540" role="img" aria-label="影片中的一帧"></canvas>
+     <video id="screen" controls playsinline preload="metadata" hidden aria-label="18 秒有声短片"></video>
+    </div>
+   </div>
+   <div class="projector-track">
+    <time id="leader" aria-hidden="true">00 ∶ 07</time>
+    <input id="spool" type="range" min="0" max="431" step="1" value="182" aria-label="逐帧预览">
+    <b id="strip-end">00 ∶ 18</b>
+   </div>
+   <div id="strip-info"></div>
+  </section>
+  <section class="printlab">
+   <div class="setting">
+    <label for="inscription" id="copy-label">想让鲸捎去的话</label>
+    <b id="howmany">0 / 18</b>
+   </div>
+   <div class="inkpen">
+    <input id="inscription" type="text" maxlength="196" placeholder="留白，就写一个「早」" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="strip-meaning">
+   </div>
+   <button id="rollScore" data-act="tone-test" aria-label="试听这句话的旋律">
+    <canvas id="piano-roll" width="960" height="186" role="img" aria-label="从字句写成的打孔乐谱"></canvas>
+    <span id="test-key"><i data-i="play"></i><b>试听</b></span>
+   </button>
+   <div class="setting" id="strip-meaning">换一个字，旋律也会跟着变。</div>
+   <div id="shapes" role="group" aria-label="选择画幅">
+    <button data-act="film-size" data-id="0" aria-pressed="true" aria-label="横幅 16 比 9"><s></s><span>横幅</span></button>
+    <button data-act="film-size" data-id="1" aria-pressed="false" aria-label="竖幅 9 比 16"><s></s><span>竖幅</span></button>
+    <button data-act="film-size" data-id="2" aria-pressed="false" aria-label="方幅 1 比 1"><s></s><span>方幅</span></button>
+   </div>
+   <div class="copy-controls">
+    <button class="gilt" id="develop" data-act="develop"><span>生成短片</span><i data-i="film"></i></button>
+    <button class="gilt" id="take-film" data-act="take-film" hidden><span>保存 MP4</span><i data-i="save"></i></button>
+    <button class="plain minor" id="retake" data-act="retake" hidden><i data-i="pen"></i><span>再写一封</span></button>
+    <button class="plain" id="tear" data-act="tear" hidden><i data-i="stop"></i><span>取消</span></button>
+   </div>
+   <p class="fine" id="print-note" aria-live="polite">影片在这台设备上生成，信件不上传。</p>
+  </section>
+ </div>
+</dialog>
+
+<div id="loading" role="status">
+ <div class="spinner"><i></i><i></i><i></i><b></b></div>
+ <p id="load-text">点　起　夜　灯</p>
+ <button id="safe-start" hidden>切换至画册版</button>
+</div>
+<noscript>请允许浏览器运行这个文件内的脚本，才能开启夜航。</noscript>
+<!-- workshop -->
+</body>
+</html>

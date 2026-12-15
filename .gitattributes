@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.bin binary
+*.z binary
+*.mp3 binary
+*.aac binary
+*.woff2 binary
+*.ao binary
+*.mp4 binary
+*.jpeg binary
