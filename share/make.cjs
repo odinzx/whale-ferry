@@ -52,10 +52,10 @@ const onDeck={
   }
 };
 async function bundle(which,patch){
- const opts={entryPoints:[which+'/main.mjs'],platform:'browser',target:'es2021',bundle:true,charset:'utf8',define:{__DEBUG__:'false',__TRIAL__:'false'},format:'iife',minify:true,write:false,legalComments:'none'};
+ const opts={entryPoints:[which+'/main.mjs'],platform:'browser',target:'es2021',bundle:true,charset:'utf8',define:{__DEBUG__:'false',__TRIAL__:'false',__OPEN__:'false'},format:'iife',minify:true,write:false,legalComments:'none'};
  if(patch)opts.plugins=[{name:'letter',setup(b){
   b.onLoad({filter:/\.mjs$/},args=>{
-   const rel=path.relative(process.cwd(),args.path);
+   const rel=path.relative(process.cwd(),args.path).split(path.sep).join('/');
    if(onDeck[rel])return {contents:onDeck[rel](read(args.path)),loader:'js'}
   })
  }}];

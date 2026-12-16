@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071730">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>给世界七秒 · 鲸渡 ｜ Seven Seconds · Whale Ferry</title>
+<meta name="description" content="如果离明天只剩七秒，你想创造一个怎样的世界？写下一句话，把它印成一张会唱歌的船票。">
+<meta property="og:title" content="给世界七秒 · 鲸渡">
+<meta property="og:description" content="写一句话，寄一张会唱歌的船票。A seven-second song you can send as a picture.">
+<meta property="og:image" content="https://odinzx.github.io/whale-ferry/cover.jpg">
+<meta property="og:type" content="website">
+<!-- icon -->
+<!-- notice -->
+<!-- style -->
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="tail" viewBox="0 0 72 46">
+    <path fill="currentColor" d="M1 24Q7 6 29 15C46 21 57 17 57 9Q50 8 49 1Q56 0 60 5Q65 0 72 3Q69 11 62 11C55 34 30 40 5 31Q2 29 1 24ZM19 29Q16 43 32 44Q26 38 30 33"/>
+    <circle cx="12" cy="21" r="1.25" fill="#10293b"/><path d="M3 26Q12 31 25 28" fill="none" stroke="#10293b" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13 10 14 11 24 12C14 13 13 14 12 24C11 14 10 13 0 12C10 11 11 10 12 0"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-6 2zM14 6l4 4"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M1 12h22M9 7v2m5-2v2M9 15v2m5-2v2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path d="M5 5h14v14H5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<div id="world">
+  <div class="night" aria-hidden="true">
+    <div class="view">
+      <img id="sea" src="%%SEA%%" alt="">
+      <div id="reflection"></div>
+      <canvas id="sky"></canvas>
+    </div>
+  </div>
+  <header>
+    <a class="brand" href="https://odinzx.github.io/whale-ferry-pages/" target="_blank" rel="noreferrer">
+      <svg aria-hidden="true"><use href="#tail"/></svg><b>鲸渡</b><span>Whale Ferry</span>
+    </a>
+    <nav>
+      <a href="https://odinzx.github.io/whale-ferry-pages/" target="_blank" rel="noreferrer"><span data-t="voyage">登鲸夜航</span><svg><use href="#arrow"/></svg></a>
+      <a href="https://github.com/odinzx/whale-ferry" target="_blank" rel="noreferrer">GitHub<svg><use href="#arrow"/></svg></a>
+      <button id="locale" lang="en" type="button">EN</button>
+    </nav>
+  </header>
+  <main>
+    <article class="ticket">
+      <div class="sheet">
+        <div class="deck">
+          <div class="folio"><span data-t="post">夜航邮局</span><span class="smallcap">Nº 0 6 3</span></div>
+          <div class="heading">
+            <h1 data-t="title">给世界七秒</h1>
+            <img id="seal" src="%%SEAL%%" alt="">
+          </div>
+          <div class="ornament" aria-hidden="true"><span></span><svg><use href="#star"/></svg><em data-t="sub">SEVEN SECONDS</em><svg><use href="#star"/></svg><span></span></div>
+          <p class="ask" data-t="question">如果离明天只剩七秒，<br>你想创造一个怎样的世界？</p>
+          <div class="composer">
+            <div class="labelrow"><label for="wish" data-t="wish">写一句话，听它变成音乐</label><span id="length">0 / 14</span></div>
+            <div class="line">
+              <input id="wish" maxlength="180" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-describedby="status length" placeholder="写一句话…">
+              <button type="button" id="edit" aria-label="重写"><svg><use href="#pencil"/></svg></button>
+            </div>
+          </div>
+          <div id="strip" aria-hidden="true"></div>
+          <div class="controls">
+            <button type="button" id="listen" class="primary"><svg><use href="#play"/></svg><span data-t="listen">听这七秒</span></button>
+            <button type="button" id="print"><span data-t="save">印成船票</span><svg><use href="#arrow"/></svg></button>
+          </div>
+          <div id="status" role="status"></div>
+        </div>
+        <div class="tear"></div>
+        <div class="stub">
+          <button type="button" id="upload"><svg><use href="#scan"/></svg><span data-t="read">听一张船票</span></button>
+          <button type="button" id="how" data-t="how">船票怎么玩？</button>
+          <input hidden id="file" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+      </div>
+    </article>
+  </main>
+  <div class="clock" aria-hidden="true">
+    <span class="pre" data-t="route">今夜</span><span id="time">23:59:53</span>
+    <div id="progress"></div><span class="end" data-t="tomorrow">明天</span>
+  </div>
+  <div class="drop" hidden data-t="drag">把船票放在这里</div>
+</div>
+<dialog id="about" aria-labelledby="howtitle">
+  <button class="close" aria-label="关闭" type="button"><svg><use href="#close"/></svg></button>
+  <div class="kicker">WHALE FERRY　/　063</div>
+  <h2 id="howtitle" data-t="howTitle">让一张图片唱歌</h2>
+  <p data-t="howOne">写下 1 至 14 个字，每个字都会拨响一片簧舌。按下「印成船票」，保存图片，发给想念的人。</p>
+  <p data-t="howTwo">收到船票的人在这里选择「听一张船票」，或直接把图片拖进来。页面只读下面的孔眼，认不出你写的字。保留整张票，尽量别裁边。</p>
+  <p data-t="privacy">文字和图片都在本机处理。若选择复制链接，链接中会带上原文，拿到链接的人都可以读到。请勿填写隐私信息。</p>
+  <hr>
+  <p data-t="history">《鲸渡》开工时是 23:59:53。那一夜，一头鲸把睡着的城运到了明天。这七秒，轮到你了。</p>
+  <a class="source" href="https://github.com/odinzx/whale-ferry/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer"><span data-t="join">参加「给世界七秒」</span><svg><use href="#arrow"/></svg></a>
+</dialog>
+<dialog id="gift" aria-labelledby="giftTitle">
+  <button type="button" class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <div class="kicker" id="giftTitle" data-t="ready">船票已印好</div>
+  <img id="proof" alt="一张可以重新读出七秒旋律的船票">
+  <button class="primary" id="png" type="button"><svg><use href="#download"/></svg><span data-t="png">保存船票</span></button>
+  <div class="extras"><button type="button" id="wav" data-t="wav">下载音乐 WAV</button><button type="button" id="copy" data-t="link">复制带原文的链接</button></div>
+  <input id="manual" hidden readonly aria-label="分享链接">
+  <div id="info" role="status" data-t="tip">原图发给朋友，回到这里就能听。也可以长按图片保存。</div>
+</dialog>
+<noscript>请用启用 JavaScript 的浏览器打开。Please open in a browser with JavaScript enabled.</noscript>
+<!-- play -->
+</body>
+</html>

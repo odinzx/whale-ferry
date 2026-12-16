@@ -9,9 +9,9 @@ function pack(over={}){
  textures.card1=file('image/webp','art/end.webp');
  return {textures,tips:JSON.parse(fs.readFileSync('art/tips.json','utf8')),sunletter:file('image/webp','art/sunletter.webp'),over:file('image/webp','art/over.webp'),cast:zlib.deflateSync(fs.readFileSync('art/cast.bin'),{level:9}).toString('base64'),ambient:zlib.deflateSync(fs.readFileSync('art/light.bin'),{level:9}).toString('base64'),name:file('image/webp','art/name.webp'),seal:file('image/png','art/red.png'),...over};
 }
-function page({src='app/test.mjs',target='output/stage.html',minify=false,template='app/test.html',extras={},finish=null,prod=false,debug=!prod}={}){
+function page({src='app/test.mjs',target='output/stage.html',minify=false,template='app/test.html',extras={},finish=null,prod=false,debug=!prod,open=false}={}){
  const data=JSON.stringify(pack(extras)).replaceAll('<','\\u003c');
- const bundle=esbuild.buildSync({entryPoints:[src],bundle:true,format:'iife',platform:'browser',target:'es2021',minify,write:false,legalComments:'none',define:{__DEBUG__:String(debug)},charset:'utf8'});
+ const bundle=esbuild.buildSync({entryPoints:[src],bundle:true,format:'iife',platform:'browser',target:'es2021',minify,write:false,legalComments:'none',define:{__DEBUG__:String(debug),__OPEN__:String(open)},charset:'utf8'});
  const js=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
  const license=fs.readFileSync('node_modules/three/LICENSE','utf8');
  let html=fs.readFileSync(template,'utf8')

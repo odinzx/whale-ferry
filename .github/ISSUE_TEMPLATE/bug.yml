@@ -1,0 +1,24 @@
+name: 故障报告 · Bug report
+description: 填写可以复现的问题。Report a reproducible issue.
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 设备、浏览器、版本和入口 / Device, browser, version and entry point
+      placeholder: "Chrome · v1.0.0 · Seven.html"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现？ / Steps to reproduce
+      description: 公开可见。请用测试数据，避免上传个人信件或完整日志。Use sample data only.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 实际看到什么，期望看到什么？ / Actual and expected results
+    validations:
+      required: true

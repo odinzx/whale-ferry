@@ -20,6 +20,7 @@ const contents=[
  ['poster','Whale-Poster.jpg','首映海报','4096 × 6144 像素。海报上的那一刻，离明天还剩七秒。'],
  ['paper','Whale-Wallpaper.jpg','海上壁纸','5120 × 3200 像素。留一片星空给桌面。想换天色，可以去「守时」里拍一张。'],
  ['binding','Whale-Book.html','造鲸手册','七张可以动手的图版。给鲸背点灯，让鲸独唱一句，最后用一张 A4 纸做一部小电影。'],
+ __OPEN__?['logbook','source','造鲸源码','从一封发条信开始，再拆开引擎、镜头、曲谱和机芯。代码采用 MIT 许可，艺术内容独立授权。']:
  ['logbook','Whale-Workshop.zip','片场与源码','打开 Blender 片场，让 19 台摄影机接力。内含六路无损分轨和整部作品的制作代码。']
 ];
 const mark='whalefall.063.delivery';
@@ -408,6 +409,15 @@ export class Harbor{
   }
   icon('object-link',reading?'book':photo?'full':'save');
   $('object-link').querySelector('span').textContent=reading?'翻开手册　↗':photo?'查看原图　↗':file;
+  if(__OPEN__){
+   const jump=this.data.links[file];
+   for(const a of [$('object-link'),$('item-sample')]){
+    a.href=jump;a.target='_blank';a.rel='noopener noreferrer';
+    a.removeAttribute('download');a.setAttribute('aria-label','联网打开'+label);
+   }
+   icon('object-link',index===4?'book':'full');
+   $('object-link').querySelector('span').textContent='打开'+label+'　↗'
+  }
   if(!this.v.calm)$('artifact').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:460,easing:'ease-out'})
  }
  async snapshot(){
@@ -437,7 +447,8 @@ export class Harbor{
   this.filmOn=true;this.h.view.modal('bioscope');
   $('movie-size').hidden=!document.fullscreenEnabled&&!$('picturehouse').webkitEnterFullscreen;
   $('picturehouse').muted=!!this.v.settings.muted;
-  this.play('Whale-Film.mp4')
+  if(__OPEN__)this.replaceFilm();
+  else this.play('Whale-Film.mp4')
  }
  play(url){
   const video=$('picturehouse');

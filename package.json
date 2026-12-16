@@ -2,26 +2,37 @@
   "name": "whale-ferry",
   "version": "1.0.0",
   "private": true,
-  "description": "鲸渡 · 夜航邮局与造鲸手册",
+  "description": "Whale Ferry · 鲸渡 | A city on a whale, a letter you can play, seven seconds of your own.",
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "node pier/build.cjs output/Whale.html final && node parcel/wrap.cjs output/Letter.html final",
+    "build": "node pier/build.cjs output/Whale.html open && node open/letter.cjs && node seven/build.cjs",
     "start": "node serve.cjs output Whale.html",
-    "box": "node parcel/wrap.cjs output/Letter.html final",
+    "box": "node open/letter.cjs",
     "unpack": "node manual/unbind.cjs",
     "book": "node manual/press.cjs output/Whale-Book.html press",
-    "test": "npm run build && node tests/mesh.mjs && node tests/teeth.mjs && node tests/math.cjs && node tests/comb.mjs && node verify.cjs",
+    "test": "npm run build && node tests/mesh.mjs && node tests/teeth.mjs && node tests/math.cjs && node tests/comb.mjs && node verify.cjs && node tests/seven.mjs && node tests/open.cjs",
     "test:imprint": "node tests/imprint.cjs",
-    "test:browser": "npm run build && node browser.cjs",
+    "test:browser": "npm run build && node browser.cjs && node tests/ticket.cjs && node tests/edition.cjs --light",
     "visit": "npm run init && npm run build && node tests/journey.cjs output/Whale.html night desk 0",
     "debug": "node pier/build.cjs output/Debug.html debug",
     "share": "node share/make.cjs",
     "split": "node share/inputs.cjs",
     "init": "node -e \"for(let n of ['output','proof','logs'])require('fs').mkdirSync(n,{recursive:true})\"",
     "bench": "node tests/math.cjs && node tests/comb.mjs",
-    "test:journey": "npm run init && npm run build && node tests/journey.cjs output/Whale.html desk desk 0 && node tests/journey.cjs output/Whale.html mobile touch 0 && node tests/journey.cjs output/Whale.html flat flat 0"
+    "test:journey": "npm run init && npm run build && node tests/journey.cjs output/Whale.html desk desk 0 && node tests/journey.cjs output/Whale.html mobile touch 0 && node tests/journey.cjs output/Whale.html flat flat 0",
+    "letter": "node open/letter.cjs",
+    "seven": "node seven/build.cjs",
+    "pages": "node seven/build.cjs docs/index.html",
+    "restore": "node open/edition.cjs restore",
+    "edition": "node open/edition.cjs edition",
+    "dev": "npm run build && npm start",
+    "test:seven": "npm run seven && node tests/seven.mjs && node tests/ticket.cjs",
+    "trailer": "node open/trailer.mjs",
+    "test:clearance": "node tests/clearance.cjs",
+    "test:edition": "node tests/edition.cjs",
+    "check": "npm test && npm run test:browser && npm run test:journey"
   },
   "dependencies": {
     "esbuild": "0.25.12",
@@ -31,5 +42,12 @@
     "@napi-rs/canvas": "0.1.100",
     "playwright": "1.62.1",
     "sharp": "0.35.6"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odinzx/whale-ferry.git"
+  },
+  "homepage": "https://odinzx.github.io/whale-ferry/",
+  "artwork": "See ARTWORK.md for permissions separate from the code."
 }

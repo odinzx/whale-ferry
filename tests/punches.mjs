@@ -1,5 +1,5 @@
 /* Regression test for printed timestamps. Test on a fresh copy after
- * npm run extras. No browser, private photos or image metadata needed. */
+ * npm ci. No browser, private photos or image metadata needed. */
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {receipt,parseMask,sequence,piece} from '../pier/pontoon.mjs';

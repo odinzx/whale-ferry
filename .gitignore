@@ -102,3 +102,15 @@ art/*.png.local
 /film/film.json
 /film/studio.json
 /film/whale.json
+
+# 本机制作工具与临时取样
+/art/moon
+/art/sky
+/art/ambient
+/art/direct
+/art/jovian
+/music/composer
+/music/cycle
+/tide/cover
+/film/samples/
+/tide/models/

@@ -17,4 +17,8 @@ function finish(html){
   .replace('<div id="sea" aria-hidden="true">','<div id="sea" aria-hidden="true"><div id="backdrop"></div>')
 }
 const [target='output/Pier.html',mode='debug']=process.argv.slice(2);
-assemble({target,release:mode==='final',extra:{harbor:{media,mail}},finish})
+const open=mode==='open';
+const harbor={media,mail};
+if(open)harbor.links=require('../open/shelf.cjs').links;
+assemble({target,release:mode==='final'||open,open,extra:{harbor},
+ finish:open?html=>require('../open/shelf.cjs').jacket(finish(html)):finish})

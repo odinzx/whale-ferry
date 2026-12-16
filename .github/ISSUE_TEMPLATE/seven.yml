@@ -1,0 +1,28 @@
+name: 给世界七秒 · Seven Seconds
+description: 寄一张公开船票，或让我们看见你创造的七秒。Share a ticket or your seven-second world.
+title: "[7s] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。只想送给一位朋友，可以直接把图和 [收听入口](https://odinzx.github.io/whale-ferry/) 发给对方。
+        This is a public space. Only share work you have permission to post.
+  - type: textarea
+    id: work
+    attributes:
+      label: 这七秒里会发生什么？ / What happens in your seven seconds?
+      description: 可以拖入一张船票、写一句话，或贴上作品链接。Share a ticket, a sentence or a link.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: 如何打开，想送给谁？ / How do we experience it, and who is it for?
+      description: 可以使用昵称或不署名。Keep personal details private.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开投递 / Public submission
+      options:
+        - label: 我有权公开这些内容，已检查隐私。I can share this publicly and have checked for private information.
+          required: true
