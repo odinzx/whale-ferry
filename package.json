@@ -13,6 +13,7 @@
     "unpack": "node manual/unbind.cjs",
     "book": "node manual/press.cjs output/Whale-Book.html press",
     "test": "npm run build && node tests/mesh.mjs && node tests/teeth.mjs && node tests/math.cjs && node tests/comb.mjs && node verify.cjs",
+    "test:imprint": "node tests/imprint.cjs",
     "test:browser": "npm run build && node browser.cjs",
     "visit": "npm run init && npm run build && node tests/journey.cjs output/Whale.html night desk 0",
     "debug": "node pier/build.cjs output/Debug.html debug",

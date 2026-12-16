@@ -43,6 +43,18 @@ npm run split -- "../../outputs" "../本机素材/whale-ferry"
 
 所有导出文件、放映拷贝、制作日志及测试照片均不入库。`forge/negative.bin` 是主程序制作可换乐谱八音匣所需的二进制模板，也是还原原版主程序的必要输入，故随源码保留。
 
+## 寄信人的金底朱印
+
+[打开合写版](https://odinzx.github.io/whale-ferry-pages/)。渡口下方点寄信人可拆信，信里的第二封信通向[合一空间站](https://odinzx.github.io/oneness/)。
+
+《鲸渡》题字旁的月渡印属于原画。寄信人用的金底朱印、信末署名和名片在 `oneness-station` 的 `aria/hexie` 分支统一装配，避免首发分享版带入个人联系信息。在两个仓库并排存放、首发分享版与两代特别版已装配的情况下，运行以下命令可以核对版本、印章和入口。
+
+```sh
+npm run test:imprint
+```
+
+如需从其他位置读取配套工程，用 `npm run test:imprint -- <配套工程目录>`。测试仅在本地读取，不会导出联系信息。
+
 ## 依赖与测试
 
 - 网页打包用 esbuild、Three.js。绘图和验证用 @napi-rs/canvas、sharp、Playwright，版本见 `package-lock.json`。浏览器验证调用本机 Google Chrome，无须登录。
